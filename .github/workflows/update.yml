@@ -1,4 +1,4 @@
-name: Update kennels data
+name: Update kennels and prices
 
 on:
   schedule:
@@ -18,10 +18,12 @@ jobs:
           python-version: '3.12'
       - name: Run update_data.py
         run: python scripts/update_data.py
-      - name: Commit updated JSON
+      - name: Run update_prices.py
+        run: python scripts/update_prices.py
+      - name: Commit updated JSONs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/kennels.json
-          git diff --cached --quiet || git commit -m "chore: update kennels.json"
+          git add data/kennels.json data/prices.json
+          git diff --cached --quiet || git commit -m "chore: update kennels.json and prices.json"
           git push
