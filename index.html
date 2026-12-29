@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Колли План · полная версия справочника</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Unbounded:wght@500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F8F1E4; --surface:#FFFDF7;
+    --ink:#262019; --ink-body:#4A4336; --ink-2:#57503F; --ink-muted:#776D55;
+    --primary:#C75B26; --primary-hover:#A8481B;
+    --secondary:#7A2733; --success:#2E7256; --focus:#E9A13B;
+    --on-primary:#FFF6E8;
+    --pastel-blue:#D9E9F2;  --on-pastel-blue:#23445A;
+    --pastel-rose:#F9DCD4;  --on-pastel-rose:#8E3A24;
+    --pastel-sand:#F2E3BC;  --on-pastel-sand:#6F5117;
+    --pastel-green:#DCEBE2; --on-pastel-green:#1E6455;
+    --pastel-olive:#E7E9DB; --on-pastel-olive:#4A5540;
+    --ochre-grad:linear-gradient(140deg,#F4E0B8,#EDC996); --on-ochre:#57430F;
+    --logo-grad:linear-gradient(135deg,#E9A13B,#C75B26);
+    --font-display:'Literata',Georgia,serif;
+    --font-ui:'Onest',system-ui,sans-serif;
+    --font-num:'Unbounded','Onest',sans-serif;
+    --font-hand:'Caveat',cursive;
+    --r-photo:10px; --r-control:14px; --r-card:22px; --r-pill:999px;
+    --sh-card:0 12px 28px rgba(38,32,25,.10);
+    --sh-raised:0 18px 44px rgba(38,32,25,.16);
+    --sh-primary:0 10px 22px rgba(199,91,38,.28);
+    --line:rgba(38,32,25,.12);
+    --dur:200ms; --ease:cubic-bezier(0.22,1,0.36,1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-ui); background:var(--bg); color:var(--ink-body); line-height:1.6; font-size:16px; min-height:100vh; display:flex; flex-direction:column;}
+  a{color:var(--primary);}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px; width:100%;}
+
+  header.site{position:sticky; top:0; z-index:60; background:rgba(248,241,228,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line);}
+  .nav{display:flex; align-items:center; gap:12px; padding:12px 0;}
+  .logo{display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); white-space:nowrap; text-decoration:none;}
+  .logo .paw{width:34px; height:34px; border-radius:10px; background:var(--logo-grad); display:grid; place-items:center; font-size:17px; box-shadow:var(--sh-primary);}
+  .nav nav{margin-left:auto; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none;}
+  .nav nav::-webkit-scrollbar{display:none;}
+  .nav nav a{color:var(--ink-2); text-decoration:none; font-size:13px; font-weight:600; padding:7px 10px; border-radius:var(--r-pill); white-space:nowrap; transition:all var(--dur) var(--ease); cursor:pointer;}
+  .nav nav a:hover{background:#fff; color:var(--ink);}
+  .nav nav a.active{background:var(--primary); color:var(--on-primary); box-shadow:var(--sh-primary);}
+
+  .global-progress{display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; color:var(--ink-2); white-space:nowrap; cursor:pointer; padding:6px 10px; border-radius:var(--r-pill); background:var(--surface); border:1px solid var(--line);}
+  .global-progress .mini-bar{width:42px; height:7px; background:var(--line); border-radius:99px; overflow:hidden;}
+  .global-progress .mini-bar i{display:block; height:100%; background:var(--success); width:0%; transition:width .3s var(--ease);}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--primary); color:var(--on-primary); border:none; border-radius:var(--r-control); padding:12px 22px; font-weight:700; font-size:14.5px; cursor:pointer; text-decoration:none; font-family:inherit; transition:transform var(--dur) var(--ease), background var(--dur) var(--ease); box-shadow:var(--sh-primary);}
+  .btn:hover{background:var(--primary-hover); transform:translateY(-1px);}
+  .btn.ghost{background:transparent; color:var(--ink); box-shadow:none; border:1.5px solid var(--ink);}
+  .btn.ghost:hover{background:#fff;}
+  .btn.dark{background:var(--ink); color:#fff; box-shadow:none;}
+  .btn.dark:hover{background:#3d362c;}
+  .btn.small{padding:8px 14px; font-size:13px;}
+
+  main.wrap{flex:1; padding-bottom:44px;}
+  .page-view{display:none; animation:pageIn .25s var(--ease);}
+  .page-view.active{display:block;}
+  @keyframes pageIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+  .hero{padding:38px 0 20px;}
+  .eyebrow{font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--primary); margin-bottom:12px;}
+  h1{font-family:var(--font-display); font-size:clamp(32px,5vw,56px); line-height:1.06; font-weight:700; color:var(--ink); letter-spacing:-.01em; max-width:900px;}
+  h1 em{font-style:normal; color:var(--primary);}
+  .hero .lead{font-size:17.5px; max-width:680px; margin:18px 0 24px; color:var(--ink-body);}
+  .hero .cta{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px;}
+
+  .hero-photo{position:relative; margin:10px 0 28px;}
+  .hero-photo img{width:100%; max-height:460px; object-fit:cover; border-radius:var(--r-card); display:block; box-shadow:var(--sh-raised);}
+  .hero-photo .caption{position:absolute; left:22px; bottom:18px; background:rgba(255,253,247,.94); border-radius:var(--r-control); padding:9px 16px; font-size:13.5px; font-weight:700; color:var(--ink); box-shadow:var(--sh-card);}
+
+  .photostrip{display:grid; gap:18px; margin-top:20px;}
+  @media(min-width:800px){.photostrip{grid-template-columns:repeat(3,1fr);}}
+  .pcard{background:var(--surface); border-radius:var(--r-card); overflow:hidden; box-shadow:var(--sh-card);}
+  .pcard img{width:100%; aspect-ratio:1/1; object-fit:cover; display:block;}
+  .pcard .cap{padding:16px 18px 20px;}
+  .pcard .cap h3{font-family:var(--font-display); font-size:19px; color:var(--ink); margin-bottom:4px;}
+  .pcard .cap p{font-size:13.5px; color:var(--ink-2);}
+
+  .featuregrid{display:grid; gap:14px; grid-template-columns:repeat(4,1fr);}
+  @media(max-width:900px){.featuregrid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.featuregrid{grid-template-columns:1fr;}}
+  .fcell{background:var(--surface); border-radius:var(--r-card); padding:20px; box-shadow:var(--sh-card);}
+  .fcell .ic{font-size:22px; margin-bottom:8px;}
+  .fcell h3{font-size:15.5px; font-weight:800; color:var(--ink); margin-bottom:4px;}
+  .fcell p{font-size:13.5px; color:var(--ink-2);}
+
+  .clickable{cursor:pointer; position:relative; transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);}
+  .clickable:hover{transform:translateY(-3px); box-shadow:var(--sh-raised);}
+  .clickable::after{content:"↗"; position:absolute; top:14px; right:16px; font-size:13px; color:var(--primary); opacity:.65; font-weight:700;}
+
+  section{padding:32px 0 8px;}
+  h2{font-family:var(--font-display); font-size:clamp(25px,3.5vw,36px); font-weight:700; color:var(--ink); line-height:1.12; margin-bottom:10px; letter-spacing:-.01em;}
+  .sub{color:var(--ink-2); max-width:720px; margin-bottom:20px; font-size:15.5px;}
+  .card{background:var(--surface); border-radius:var(--r-card); padding:24px; box-shadow:var(--sh-card);}
+  .grid{display:grid; gap:18px;}
+  @media(min-width:820px){.grid.c2{grid-template-columns:1fr 1fr;}.grid.c3{grid-template-columns:repeat(3,1fr);}}
+
+  .badge{display:inline-block; font-family:var(--font-num); font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:5px 12px; border-radius:var(--r-pill);}
+  .b-blue{background:var(--pastel-blue); color:var(--on-pastel-blue);}
+  .b-rose{background:var(--pastel-rose); color:var(--on-pastel-rose);}
+  .b-sand{background:var(--pastel-sand); color:var(--on-pastel-sand);}
+  .b-green{background:var(--pastel-green); color:var(--on-pastel-green);}
+  .b-olive{background:var(--pastel-olive); color:var(--on-pastel-olive);}
+
+  .pill{display:inline-block; font-size:13px; font-weight:600; padding:6px 13px; border-radius:var(--r-pill); border:1px solid var(--line); margin:3px 5px 3px 0; background:#fff; color:var(--ink-2); text-decoration:none;}
+  .pill:hover{border-color:var(--primary); color:var(--ink);}
+
+  table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  th,td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:middle;}
+  th{font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-muted); font-family:var(--font-num); font-weight:600;}
+  tr:last-child td{border-bottom:none;}
+  tr.bought td{color:var(--ink-muted); text-decoration:line-through; text-decoration-color:#cbbca0;}
+  tr.bought td.no-strike{text-decoration:none;}
+  .num{font-family:var(--font-num); font-size:13px; white-space:nowrap;}
+  .stars{color:#D4881C; font-size:13px; letter-spacing:1px; white-space:nowrap;}
+
+  ul.clean{list-style:none;}
+  ul.clean li{padding:9px 0 9px 34px; position:relative; border-bottom:1px dashed var(--line); font-size:14.5px;}
+  ul.clean li:last-child{border-bottom:none;}
+  ul.clean.chk li{cursor:pointer; user-select:none;}
+  ul.clean li::before{content:"•"; position:absolute; left:10px; top:8px; color:var(--primary); font-weight:900; font-size:18px;}
+  ul.clean.chk li::before{content:""; left:0; top:11px; width:20px; height:20px; border:2px solid #d8cfba; border-radius:6px; background:#fff; transition:all .15s;}
+  ul.clean.chk li.done::before{background:var(--success); border-color:var(--success);}
+  ul.clean.chk li.done::after{content:"✓"; position:absolute; left:4px; top:9px; color:#fff; font-size:13px; font-weight:900;}
+  ul.clean.chk li.done{color:var(--ink-muted); text-decoration:line-through; text-decoration-color:#cbbca0;}
+
+  .bar{height:9px; background:var(--line); border-radius:var(--r-pill); overflow:hidden; margin:12px 0 6px;}
+  .bar>i{display:block; height:100%; background:linear-gradient(90deg,var(--focus),var(--primary)); border-radius:var(--r-pill); transition:width .3s var(--ease);}
+  .small{font-size:13px; color:var(--ink-muted);}
+  .note{background:var(--pastel-sand); color:var(--on-pastel-sand); border-radius:16px; padding:14px 18px; font-size:14px; margin-top:16px;}
+  .note.green{background:var(--pastel-green); color:var(--on-pastel-green);}
+  .note.rose{background:var(--pastel-rose); color:var(--on-pastel-rose);}
+  .note a{color:inherit; font-weight:800; text-decoration:underline; text-underline-offset:3px;}
+
+  .kpis{display:grid; gap:14px; grid-template-columns:repeat(4,1fr); margin-bottom:20px;}
+  @media(max-width:860px){.kpis{grid-template-columns:1fr 1fr;}}
+  @media(max-width:500px){.kpis{grid-template-columns:1fr;}}
+  .kpi{background:var(--surface); border-radius:18px; padding:16px 18px; box-shadow:var(--sh-card); border-top:3px solid var(--primary);}
+  .kpi.green{border-top-color:var(--success);}
+  .kpi .k{font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); font-weight:700;}
+  .kpi .v{font-family:var(--font-num); font-size:22px; font-weight:700; color:var(--ink); margin-top:4px;}
+
+  .toolbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .search{border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:9px 14px; font-family:inherit; font-size:14px; min-width:220px; outline:none;}
+  .search:focus{border-color:var(--primary);}
+  .add-form{display:grid; gap:10px; grid-template-columns:2fr 1fr 1fr auto; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);}
+  @media(max-width:700px){.add-form{grid-template-columns:1fr;}}
+  .add-form input, .add-form select{border:1.5px solid var(--line); background:#fff; border-radius:10px; padding:9px 12px; font-family:inherit; font-size:14px;}
+  .st-btn{border:1.5px solid var(--line); background:#fff; color:var(--ink-2); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;}
+  .st-btn.done{background:var(--success); color:#fff; border-color:var(--success);}
+
+  .steps{display:grid; gap:18px; grid-template-columns:repeat(3,1fr);}
+  @media(max-width:820px){.steps{grid-template-columns:1fr;}}
+  .step{background:var(--surface); border-radius:var(--r-card); padding:24px; box-shadow:var(--sh-card); display:block; text-decoration:none; color:var(--ink-body);}
+  .step .no{font-family:var(--font-num); font-size:12px; font-weight:700; color:var(--primary); letter-spacing:.1em;}
+  .step h3{font-family:var(--font-display); font-size:21px; color:var(--ink); margin:8px 0;}
+  .step p{font-size:14px;}
+  .step .go{margin-top:12px; font-weight:700; font-size:13.5px; color:var(--primary); display:inline-block;}
+
+  .memo{background:var(--surface); border:2px dashed #d8c6a4; border-radius:var(--r-card); padding:28px; margin-top:22px;}
+  .memo h3{font-family:var(--font-display); font-size:23px; color:var(--ink); margin:8px 0 10px;}
+  .memo blockquote{font-family:var(--font-display); font-size:clamp(18px,2.2vw,23px); line-height:1.45; color:var(--ink);}
+  .memo .hand{font-family:var(--font-hand); font-size:22px; color:var(--primary); margin:12px 0 14px;}
+
+  .filterbar{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;}
+  .filterbar button{border:1.5px solid var(--line); background:#fff; border-radius:var(--r-pill); padding:7px 15px; font-size:13px; font-weight:700; cursor:pointer; color:var(--ink-2); font-family:inherit;}
+  .filterbar button.on{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .articles{display:grid; gap:16px; grid-template-columns:repeat(3,1fr);}
+  @media(max-width:960px){.articles{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){.articles{grid-template-columns:1fr;}}
+  .article{background:var(--surface); border-radius:var(--r-card); padding:22px; box-shadow:var(--sh-card); display:block; text-decoration:none; color:var(--ink-body); transition:transform var(--dur) var(--ease);}
+  .article:hover{transform:translateY(-2px);}
+  .article.hidden{display:none;}
+  .article .meta{display:flex; gap:8px; align-items:center; margin-bottom:10px; font-size:12px; color:var(--ink-muted);}
+  .article h3{font-family:var(--font-display); font-size:18px; color:var(--ink); margin:6px 0;}
+  .article p{font-size:13.5px; color:var(--ink-2);}
+  .article .go{margin-top:10px; font-weight:700; font-size:13px; color:var(--primary);}
+
+  .quotes{display:grid; gap:18px; grid-template-columns:repeat(3,1fr);}
+  @media(max-width:820px){.quotes{grid-template-columns:1fr;}}
+  .quote{background:var(--pastel-olive); border-radius:var(--r-card); padding:24px; color:var(--on-pastel-olive); display:flex; flex-direction:column;}
+  .quote .q{font-family:var(--font-display); font-size:16px; line-height:1.5; margin-bottom:12px;}
+  .quote .src{margin-top:auto; font-size:12.5px; margin-bottom:8px;}
+  .quote .src a{color:var(--secondary); font-weight:700;}
+  .quote .who{display:flex; align-items:center; gap:10px;}
+  .quote .ava{width:40px; height:40px; border-radius:50%; background:var(--logo-grad); color:#fff; display:grid; place-items:center; font-weight:800; font-size:14px;}
+
+  .timeline{border-left:3px solid var(--primary); padding-left:22px; margin-left:8px;}
+  .titem{position:relative; padding-bottom:22px;}
+  .titem::before{content:""; position:absolute; left:-31px; top:4px; width:14px; height:14px; border-radius:50%; background:var(--primary); border:3px solid var(--bg);}
+  .titem .when{font-family:var(--font-num); font-size:11px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:.08em;}
+  .titem h3{font-family:var(--font-display); font-size:18px; color:var(--ink); margin:2px 0 4px;}
+
+  .modal-backdrop{position:fixed; inset:0; background:rgba(38,32,25,.55); backdrop-filter:blur(4px); display:none; place-items:center; z-index:200; padding:20px;}
+  .modal-backdrop.open{display:grid;}
+  .modal-box{background:var(--surface); border-radius:var(--r-card); max-width:580px; width:100%; padding:28px; box-shadow:var(--sh-raised); position:relative; animation:pageIn .2s var(--ease); max-height:85vh; overflow-y:auto;}
+  .modal-close{position:absolute; top:16px; right:16px; border:none; background:var(--bg); width:34px; height:34px; border-radius:50%; font-size:19px; cursor:pointer; color:var(--ink);}
+  .modal-box h3{font-family:var(--font-display); font-size:23px; color:var(--ink); margin:8px 0 12px;}
+  .modal-box p, .modal-box li{font-size:14.5px; color:var(--ink-body);}
+  .modal-box ul{margin:10px 0 0 18px;}
+  .modal-box li{margin-bottom:6px;}
+
+  footer{padding:26px 24px; text-align:center; font-size:13px; color:var(--ink-muted); border-top:1px solid var(--line); margin-top:auto;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#/home" class="logo"><span class="paw">🐾</span>Колли&nbsp;План</a>
+    <nav id="spa-nav">
+      <a href="#/home" data-page="home">Главная</a>
+      <a href="#/kennel" data-page="kennel">Питомник</a>
+      <a href="#/alternatives" data-page="alternatives">Альтернативы</a>
+      <a href="#/psych" data-page="psych">Психика</a>
+      <a href="#/when" data-page="when">Когда брать</a>
+      <a href="#/shop" data-page="shop">Подготовка</a>
+      <a href="#/firstdays" data-page="firstdays">Первые дни</a>
+      <a href="#/journal" data-page="journal">Журнал</a>
+      <a href="#/voices" data-page="voices">Отзывы</a>
+    </nav>
+    <div class="global-progress" id="progressBtn" title="Общий прогресс подготовки">
+      <div class="mini-bar"><i id="globalBar"></i></div>
+      <span id="globalPct">0%</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. ГЛАВНАЯ -->
+  <div class="page-view active" id="page-home">
+    <div class="hero">
+      <div class="eyebrow">Личный справочник · GitHub Pages · 29.12.2026</div>
+      <h1>Бордер-колли — это счастье, <em>бег</em> и немного хаоса</h1>
+      <p class="lead">Полный многостраничный справочник: перепроверка Ice Guard, сравнение альтернатив с живыми данными из <code>data/kennels.json</code>, разбор психики и агрессии, чек-листы квартиры, первые дни, 14 статей журнала и таблица покупок из PDF.</p>
+      <div class="cta">
+        <a class="btn" href="#/alternatives">Альтернативы + живые данные</a>
+        <a class="btn ghost" href="#/psych">Психика и агрессия</a>
+        <button class="btn dark" onclick="showContradictions()">⚠️ Что объединено и противоречия</button>
+      </div>
+
+      <div class="hero-photo">
+        <img src="img/hero.jpg" alt="Бордер-колли бежит по парку">
+        <div class="caption">Так будут выглядеть ближайшие 15 лет 🐾</div>
+      </div>
+
+      <div class="featuregrid">
+        <div class="fcell clickable" data-modal-title="Ice Guard — перепроверка" data-modal-badge="Этап 01" data-modal-link="#/kennel" data-modal-body="<ul><li>Ирина Голговская, РКФ-FCI №5970149.</li><li>Яндекс Карты 5.0 (165 оценок).</li><li>Разбор линии <b>Timber Back</b> и актуальные помёты без неё.</li></ul>">
+          <div class="ic">🏠</div><h3>Питомник</h3><p>Ice Guard: факты, перепроверка от 29.12.2026 и вопросы.</p>
+        </div>
+        <div class="fcell clickable" data-modal-title="Сравнение питомников" data-modal-badge="Рынок" data-modal-link="#/alternatives" data-modal-body="<p>Джехан Гир (A), I'M A LEGEND (A−), Play To Win (B+), Высшая проба (B+), Винфлай (B), Хайланд Майнд (B), Нелли Лайм (B−), Атапаски (B−), Seventy Seven (C+), Элит Шик (D) + живая сводка из <code>data/kennels.json</code>.</p>">
+          <div class="ic">🔎</div><h3>Альтернативы</h3><p>10 питомников Москвы и МО с оценками и автообновлением.</p>
+        </div>
+        <div class="fcell clickable" data-modal-title="Психика и агрессия" data-modal-badge="Разбор" data-modal-link="#/psych" data-modal-body="<p>Почему агрессия — дисквалифицирующий порок, как отличить пастуший инстинкт от страха, и тесты щенка на визите.</p>">
+          <div class="ic">🧠</div><h3>Психика</h3><p>Гены vs воспитание, кейс Ice Guard и красные флаги.</p>
+        </div>
+        <div class="fcell clickable" data-modal-title="Покупки и квартира" data-modal-badge="Из PDF" data-modal-link="#/shop" data-modal-body="<p>Интерактивная таблица покупок на 17 915 ₽ с поиском, добавлением товаров, CSV-экспортом и полным «тестом на коленях» для квартиры.</p>">
+          <div class="ic">🛒</div><h3>Подготовка</h3><p>Таблица из PDF + обязательный и отложенный списки.</p>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Три таланта бордер-колли</h2>
+      <div class="photostrip">
+        <div class="pcard clickable" data-modal-title="Ум" data-modal-badge="Порода" data-modal-body="<p>Команда с первого показа. Учить нужно постоянно — иначе найдёт себе занятие сама.</p>">
+          <img src="img/puppy.jpg" alt="Щенок бордер-колли">
+          <div class="cap"><h3>Ум</h3><p>Команда с первого показа. Учить нужно постоянно.</p></div>
+        </div>
+        <div class="pcard clickable" data-modal-title="Энергия" data-modal-badge="Нагрузка" data-modal-body="<p>Взрослому — 2–3 прогулки по часу, щенку — три по 30–40 минут. Плюс умственные нагрузки: до 70% энергии уходит в голову.</p>">
+          <img src="img/ball.jpg" alt="Щенок играет с мячом">
+          <div class="cap"><h3>Энергия</h3><p>До 70% энергии тратится умственной работой.</p></div>
+        </div>
+        <div class="pcard clickable" data-modal-title="Спорт" data-modal-badge="Аджилити" data-modal-body="<p>Аджилити, обидиенс, фрисби, трюки. Без дела бордер начинает «дурить».</p>">
+          <img src="img/agility.jpg" alt="Бордер-колли на аджилити">
+          <div class="cap"><h3>Спорт</h3><p>Аджилити, обидиенс, фрисби и трюки.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="memo">
+        <span class="badge b-sand">Меморандум</span>
+        <h3>Обещание будущему другу</h3>
+        <blockquote>«Я понимаю, что бордер-колли — не пёс для дивана, а партнёр на 12–15 лет. Я готов гулять по два часа в любую погоду, загружать его голову каждый день — и любить даже в подростковый период».</blockquote>
+        <div class="hand">проговорить вслух — это работает лучше, чем просто прочитать</div>
+        <button class="btn dark" id="memoBtn">Проговорить и подписать</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 2. ПИТОМНИК -->
+  <div class="page-view" id="page-kennel">
+    <section>
+      <span class="badge b-blue">Этап 01 · выбор сделан</span>
+      <h2 style="margin-top:10px;">Питомник Ice Guard — что я выяснила</h2>
+      <p class="sub">Полная картина: факты, репутация, перепроверка, свободные щенки, контакты и чек-лист вопросов для звонка.</p>
+
+      <div class="grid c2">
+        <div class="card">
+          <span class="badge b-blue">Факты</span>
+          <ul class="clean" style="margin-top:8px;">
+            <li><b>Ice Guard («Айс Гуард»)</b>, заводчица Ирина Голговская; РКФ-FCI, номер в базе питомников <b>5970149</b>.</li>
+            <li>Первый бордер — в 2013 г. (питомник Real Pearl), пару взяли в американском Sporting Field; питомник зарегистрирован с 2015 г.</li>
+            <li>Адрес: Московская обл., г/о Солнечногорск, д. Мелечкино, д. 98 (КП «Истра-Вилладж»).</li>
+            <li>Окрасы: чёрно-белый, шоколадный, рыже-белый (EE-red), blue merle и red merle.</li>
+            <li>При покупке: договор, ветпаспорт, метрика РКФ, чип по желанию, поддержка 24/7, передержка для своих владельцев.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge b-green">Репутация</span>
+          <ul class="clean" style="margin-top:8px;">
+            <li>Яндекс Карты: <b>5.0 из 5</b>, 165 оценок, 99 отзывов — хвалят здоровье щенков и поддержку после покупки.</li>
+            <li>Родители щенков — чемпионы России; в объявлениях упоминают ген-тесты.</li>
+            <li>Telegram-канал живой: анонсы помётов, видео щенков, ~540 подписчиков.</li>
+          </ul>
+          <span class="badge b-rose" style="margin-top:10px;">Насторожило</span>
+          <ul class="clean" style="margin-top:6px;">
+            <li>В октябре 2025 г. команда помощи бордерам публиковала пост «Чёрный список питомников бордер колли»: за год работы к команде попало несколько выпускников Ice Guard с агрессией к людям.</li>
+          </ul>
+          <div class="note rose"><b>И противовес:</b> <a href="https://vk.ru/wall-177607405_14285" target="_blank" rel="noopener">Открыть пост в ВК →</a></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <span class="badge b-rose">Перепроверка · 29.12.2026</span>
+        <h3 style="font-size:22px; margin:8px 0 12px">Что нашлось при глубокой проверке</h3>
+        <div class="grid c2">
+          <div>
+            <span class="badge b-rose">Что подтвердилось</span>
+            <ul class="clean" style="margin-top:6px;">
+              <li>Конкретные кейсы: два кобеля от пары <b>Ice Guard Timber Back × Ice Guard Demi Moore</b> покусали хозяйку, её ребёнка и куратора команды; второй (Timber Back × Dakota Purple Lady) серьёзно покусал обоих хозяев.</li>
+              <li>Все всплывающие случаи сводятся к одной линии <b>Timber Back</b>.</li>
+              <li>В одном помёте (27.09.2026) отец — <b>Seventy Seven Danji Aki</b> (питомник со смешанной репутацией, Otzovik 4.0).</li>
+            </ul>
+          </div>
+          <div>
+            <span class="badge b-green">Что говорит в пользу</span>
+            <ul class="clean" style="margin-top:6px;">
+              <li>Яндекс Карты: 5.0 из 5, 165 оценок, 99 отзывов.</li>
+              <li>Смежные линии (Siesta Key, Orange Rainbow, Purple Rain) в обвинениях не фигурируют.</li>
+              <li>Комментаторы подтверждают личные визиты без признаков агрессии у производителей.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note"><b>Практический вывод:</b> брать помёт без линии Timber Back и съездить лично. Подробнее — на странице <a href="#/psych">«Психика»</a>.</div>
+      </div>
+    </section>
+
+    <section>
+      <span class="badge b-sand">Контакты</span>
+      <h2>Связаться и записаться на визит</h2>
+      <div class="card">
+        <a class="pill" href="tel:+79265565766">📞 8-926-556-57-66 (Ирина)</a>
+        <a class="pill" href="tel:+79060814131">📞 8-906-081-41-31 (Максим)</a>
+        <a class="pill" href="mailto:iceguard2015@yandex.ru">✉️ iceguard2015@yandex.ru</a>
+        <span class="pill">🕐 ежедневно 11:00–19:00</span>
+        <span class="pill">🌐 бордерколли.рф</span>
+        <a class="pill" href="https://t.me/iceguardborder" target="_blank" rel="noopener">💬 Telegram: @iceguardborder</a>
+        <a class="pill" href="https://vk.ru/ice_guard_border_collie" target="_blank" rel="noopener">👥 ВК: vk.ru/ice_guard_border_collie</a>
+      </div>
+    </section>
+
+    <section>
+      <span class="badge b-green">Актуально на 29.12.2026</span>
+      <h2>Свободные щенки прямо сейчас</h2>
+      <div class="card">
+        <table>
+          <tr><th>Помёт</th><th>Родители</th><th>Доступно</th></tr>
+          <tr><td><b>18.10.2026</b></td><td>Siesta Key × Gloryfied Guy</td><td>2 мальчика (коричневый мрамор), 3 девочки</td></tr>
+          <tr><td><b>27.11.2026</b></td><td>Purple Rain × Ponce de Leon (США)</td><td>2 девочки + 2 мальчика мрамор, 1 мальчик коричнево-белый</td></tr>
+          <tr><td><b>28.10.2026</b></td><td>Orange Rainbow × Gloryfied Guy (чемпионы РФ)</td><td>мальчик ч/б, девочка ч/б</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <span class="badge b-rose">Перед звонком · 3 мин</span>
+      <h2>Вопросы для питомника</h2>
+      <div class="grid c2">
+        <div class="card">
+          <ul class="clean chk" id="listAsk">
+            <li>Результаты ген-тестов родителей (дисплазия, глаза CEA/CH) — попросить показать</li>
+            <li>Актировка РКФ и документы щенка: когда и кем оформлены</li>
+            <li>Где и как растут щенки — предложить лично посмотреть условия</li>
+            <li>Пост об агрессии у выпускников (окт. 2025) — задать вопрос напрямую</li>
+            <li>Как проверяют темперамент щенков</li>
+            <li>Договор: что прописано, условия возврата</li>
+            <li>Чем кормят щенка сейчас</li>
+            <li>Поддержка после покупки и чат выпускников</li>
+            <li>Цена «в домашние любимцы» vs «для выставок»</li>
+            <li>Фото/видео щенка и личный визит до забора</li>
+          </ul>
+          <div class="bar"><i id="bar_listAsk" style="width:0%"></i></div>
+          <span class="small" id="txt_listAsk">0 из 10</span>
+        </div>
+        <div class="card">
+          <span class="badge b-sand">Правила безопасной покупки</span>
+          <ul class="clean" style="margin-top:8px;">
+            <li>Депозит не выше 20% и только по письменному договору.</li>
+            <li>Без метрики РКФ — это лотерея.</li>
+            <li>Не забирать раньше 2 месяцев и полного курса прививок.</li>
+            <li>Родословная проверяется на rkf.org.ru.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. АЛЬТЕРНАТИВЫ + ЖИВЫЕ ДАННЫЕ -->
+  <div class="page-view" id="page-alternatives">
+    <section>
+      <span class="badge b-sand">Исследование рынка · 29.12.2026</span>
+      <h2 style="margin-top:10px;">Кто ещё разводит бордеров в Москве и области</h2>
+      <div class="card" style="overflow-x:auto; margin-bottom:22px;">
+        <table>
+          <tr><th>Питомник</th><th>Где</th><th>Стаж</th><th>Независимые отзывы</th><th>Свободные щенки</th><th>Оценка</th></tr>
+          <tr><td><b>Джехан Гир</b></td><td>Солнечногорский р-н</td><td>с 2010, РКФ 2019</td><td>Авито 5.0 · 22</td><td>ч/б, к переезду</td><td><span class="badge b-green">A</span></td></tr>
+          <tr><td><b>I'M A LEGEND</b></td><td>Москва — Яхрома</td><td>FCI-RKF 2018</td><td>не нашлись</td><td>по запросу</td><td><span class="badge b-green">A−</span></td></tr>
+          <tr><td><b>Play To Win</b></td><td>Москва</td><td>РКФ с 2025</td><td>2 отзыва (свой сайт)</td><td>5 щенков, 3 мес</td><td><span class="badge b-blue">B+</span></td></tr>
+          <tr><td><b>Высшая проба</b></td><td>Оболенск / Подольск</td><td>РКФ FCI</td><td>Авито 5.0 · 3</td><td>девочка 22.11.2026</td><td><span class="badge b-blue">B+</span></td></tr>
+          <tr><td><b>Винфлай</b></td><td>Москва и МО</td><td>РКФ/FCI</td><td>не нашлись</td><td>ожидание 2027</td><td><span class="badge b-blue">B</span></td></tr>
+          <tr><td><b>Хайланд Майнд</b></td><td>Лобня</td><td>РКФ/FCI</td><td>нет публичных</td><td>мальчик 14.11.2026</td><td><span class="badge b-sand">B</span></td></tr>
+          <tr><td><b>Нелли Лайм</b></td><td>Павловский Посад</td><td>РКФ с 2023</td><td>ноль независимых</td><td>да, ~100–160 тыс. ₽</td><td><span class="badge b-rose">B−</span></td></tr>
+          <tr><td><b>Атапаски</b></td><td>Ярославская обл.</td><td>~10 лет</td><td>Авито 4.9 · 27</td><td>да, от 80 тыс. ₽</td><td><span class="badge b-rose">B−</span></td></tr>
+          <tr><td><b>Seventy Seven</b></td><td>Москва</td><td>давний</td><td>Otzovik 4.0 · 36</td><td>по запросу</td><td><span class="badge b-rose">C+</span></td></tr>
+          <tr><td><b>Элит Шик</b></td><td>Москва</td><td>с 1998</td><td>Otzovik 2.3 · 3</td><td>много, от 70 тыс. ₽</td><td><span class="badge b-rose">D</span></td></tr>
+        </table>
+      </div>
+
+      <div id="live">
+        <span class="badge b-blue">Автообновление · GitHub Actions</span>
+        <h2 style="margin-top:8px;">Живые данные с сайтов питомников</h2>
+        <p class="small" id="live-status">Загрузка <code>data/kennels.json</code>…</p>
+        <div class="card" id="live-grid" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4. ПСИХИКА -->
+  <div class="page-view" id="page-psych">
+    <section>
+      <span class="badge b-green">Спокойный разбор · без паники</span>
+      <h2 style="margin-top:10px;">Агрессия у бордер-колли: что это на самом деле</h2>
+      <div class="card">
+        <div class="grid c2">
+          <div>
+            <p>Агрессия к людям у бордер-колли — <b>дисквалифицирующий порок</b>: собака с таким поведением не допускается к выставкам и разведению.</p>
+            <ul class="clean" style="margin-top:10px;">
+              <li><b>Пастуший инстинкт:</b> щипание за ноги, «пастьба» детей и велосипедов. Корректируется воспитанием.</li>
+              <li><b>Страховая реактивность:</b> недосоциализация, перегрузка или грубое обращение.</li>
+              <li><b>Истинная беспричинная агрессия:</b> редкость и брак по психике (описана в кейсах линии Timber Back).</li>
+            </ul>
+          </div>
+          <div>
+            <span class="badge b-rose">Тесты щенка на визите</span>
+            <ul class="clean" style="margin-top:8px;">
+              <li><b>Незнакомец:</b> любопытен, подходит понюхать — норма.</li>
+              <li><b>Резкий звук (хлопок):</b> через 2–3 сек вернулся исследовать.</li>
+              <li><b>На руки и на спину (10 сек):</b> спокойно, без истерики и укусов.</li>
+              <li><b>Игра с помётом:</b> останавливается, если партнёр пищит.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 5. КОГДА БРАТЬ -->
+  <div class="page-view" id="page-when">
+    <section>
+      <span class="badge b-sand">Этап 01, продолжение</span>
+      <h2 style="margin-top:10px;">Когда заводить: окно удачное прямо сейчас</h2>
+      <div class="card">
+        <div class="timeline">
+          <div class="titem"><div class="when">29 дек — начало янв</div><h3>Звонок и вопросы</h3><p>Позвонить в выбранные питомники, задать вопросы из чек-листа.</p></div>
+          <div class="titem"><div class="when">Январь, первая половина</div><h3>Визит</h3><p>Поехать лично (можно объехать Ice Guard и Джехан Гир за один день).</p></div>
+          <div class="titem"><div class="when">Январь, вторая половина</div><h3>Бронь и закупки</h3><p>Договор, депозит (не выше 20%) и закупки по таблице.</p></div>
+          <div class="titem"><div class="when">Конец января — февраль</div><h3>Переезд щенка</h3><p>После полного курса прививок и карантина.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6. ПОДГОТОВКА И ПОКУПКИ -->
+  <div class="page-view" id="page-shop">
+    <section>
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+        <div>
+          <span class="badge b-green">Этап 02 · prep.html + «Бордер колли.pdf»</span>
+          <h2 style="margin-top:10px;">Покупки и подготовка квартиры</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn ghost small" onclick="exportCSV()">📥 Экспорт в CSV</button>
+          <button class="btn ghost small" onclick="resetShop()">↺ Сбросить таблицу</button>
+        </div>
+      </div>
+
+      <div class="kpis" style="margin-top:16px;">
+        <div class="kpi"><div class="k">Всего в таблице</div><div class="v" id="kpiTotal">0 ₽</div></div>
+        <div class="kpi green"><div class="k">Уже куплено</div><div class="v" id="kpiBought">0 ₽</div></div>
+        <div class="kpi"><div class="k">Осталось купить</div><div class="v" id="kpiLeft">0 ₽</div></div>
+        <div class="kpi"><div class="k">Позиций готово</div><div class="v" id="kpiCount">0 / 0</div></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <input type="text" class="search" id="shopSearch" placeholder="🔍 Поиск по списку...">
+          <div class="filterbar" style="margin:0;" id="shopFilter">
+            <button class="on" data-st="all">Все</button>
+            <button data-st="todo">Надо купить</button>
+            <button data-st="done">Уже есть</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Товар (из PDF)</th><th>Важность</th><th>Цена 2026</th><th>Статус</th><th></th></tr></thead>
+            <tbody id="shopBody"></tbody>
+          </table>
+        </div>
+        <div class="add-form">
+          <input type="text" id="newTitle" placeholder="Добавить свой товар (напр. поводок 3 м)">
+          <input type="number" id="newPrice" placeholder="Цена, ₽">
+          <select id="newStars"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option></select>
+          <button class="btn small" onclick="addShopItem()">+ Добавить</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="grid c3">
+        <div class="card">
+          <span class="badge b-rose">Убрать</span>
+          <ul class="clean chk" id="listFlat1" style="margin-top:8px;">
+            <li>Бытовая химия и лекарства — в закрытый шкаф</li>
+            <li>Мелкие предметы: пуговицы, батарейки</li>
+            <li>Провода и зарядки — в короба</li>
+            <li>Продукты: шоколад, виноград, лук, ксилит</li>
+            <li>Токсичные растения</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge b-sand">Закрепить</span>
+          <ul class="clean chk" id="listFlat2" style="margin-top:8px;">
+            <li>Мусорное ведро с педалью</li>
+            <li>Нестойкая мебель к стене</li>
+            <li>Заглушки на розетки</li>
+            <li>Окна на фиксаторах</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge b-green">Обустроить</span>
+          <ul class="clean chk" id="listFlat3" style="margin-top:8px;">
+            <li>«Станция безопасности» в тихом углу</li>
+            <li>Пелёнка-туалет в дальнем конце зоны</li>
+            <li>Нескользящий коврик на полу</li>
+            <li>Вода в 2 местах</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 7. ПЕРВЫЕ ДНИ -->
+  <div class="page-view" id="page-firstdays">
+    <section>
+      <span class="badge b-blue">Этап 03 · переезд</span>
+      <h2 style="margin-top:10px;">Первые дни дома и календарь на полгода</h2>
+      <div class="grid c2">
+        <div class="card">
+          <h3 style="font-family:var(--font-display); margin-bottom:14px;">День приезда — по шагам</h3>
+          <div class="timeline">
+            <div class="titem"><div class="when">Шаг 1</div><h3>Сразу — на пелёнку</h3><p>Пусть обнюхает и сделает дела после дороги.</p></div>
+            <div class="titem"><div class="when">Шаг 2</div><h3>В «убежище»</h3><p>Отведите в уголок безопасности.</p></div>
+            <div class="titem"><div class="when">Шаг 3</div><h3>Тишина</h3><p>Без гостей и громкой музыки.</p></div>
+            <div class="titem"><div class="when">Шаг 4</div><h3>Вода и чуть еды</h3><p>Привычный корм от заводчика.</p></div>
+            <div class="titem"><div class="when">Шаг 5</div><h3>Режим</h3><p>Сон → туалет → еда → туалет → игра → сон.</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-family:var(--font-display); margin-bottom:14px;">Правила первых недель</h3>
+          <ul class="clean">
+            <li><b>2–3 правила:</b> «грызть только это», «внимание — за спокойствие», «туалет в одном месте».</li>
+            <li>Команды со 2–3 дня по 1–3 минуты.</li>
+            <li>Лужи — не наказывать, а хвалить за успех на пелёнке.</li>
+            <li>Кусает руку — «Ай!» и дать игрушку.</li>
+            <li>Ветеринар — в первые дни после приезда.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 8. ЖУРНАЛ -->
+  <div class="page-view" id="page-journal">
+    <section>
+      <h2>Журнал: полезные материалы по темам</h2>
+      <div class="filterbar" id="filters">
+        <button class="on" data-f="all">Все</button>
+        <button data-f="health">Здоровье</button>
+        <button data-f="training">Воспитание</button>
+        <button data-f="breed">Породы</button>
+        <button data-f="budget">Бюджет</button>
+        <button data-f="kennel">Питомник</button>
+      </div>
+      <div class="articles" id="articleGrid">
+        <a class="article" data-cat="kennel" href="#/kennel"><div class="meta"><span class="badge b-rose">Питомник</span></div><h3>Ice Guard: факты и перепроверка</h3><p>Линия Timber Back, контакты и помёты.</p><div class="go">Открыть →</div></a>
+        <a class="article" data-cat="kennel" href="#/alternatives"><div class="meta"><span class="badge b-rose">Питомник</span></div><h3>Альтернативы + живые данные</h3><p>Сравнение рынка Москвы и МО.</p><div class="go">Открыть →</div></a>
+        <a class="article" data-cat="training" href="#/psych"><div class="meta"><span class="badge b-blue">Воспитание</span></div><h3>Психика и агрессия</h3><p>Гены vs воспитание и тесты на визите.</p><div class="go">Открыть →</div></a>
+        <a class="article" data-cat="health" href="https://royalcanin.ru/dog-article/podgotovka-k-poyavleniyu-shchenka" target="_blank" rel="noopener"><div class="meta"><span class="badge b-green">Здоровье</span></div><h3>Подготовка квартиры (Royal Canin)</h3><p>Опасные вещества, кабели и «тест на коленях».</p><div class="go">Читать →</div></a>
+        <a class="article" data-cat="health" href="https://zapovednik96.ru/articles/polnoe-rukovodstvo-po-uhodu-za-shenkom/" target="_blank" rel="noopener"><div class="meta"><span class="badge b-green">Здоровье</span></div><h3>Полное руководство по уходу</h3><p>Кормление, вакцинация и режим.</p><div class="go">Читать →</div></a>
+        <a class="article" data-cat="training" href="https://www.royal-canin.ru/college-pro/breeders/dogs/sotsializatsiya-shchenka-pravilnyy-start/" target="_blank" rel="noopener"><div class="meta"><span class="badge b-blue">Воспитание</span></div><h3>Социализация по месяцам</h3><p>Окно 3–5 месяцев: что успеть.</p><div class="go">Читать →</div></a>
+        <a class="article" data-cat="breed" href="https://www.purina.ru/articles/dogs/puppy/behaviour/v-kakom-vozraste-luchshe-brat-schenka" target="_blank" rel="noopener"><div class="meta"><span class="badge b-olive">Породы</span></div><h3>В каком возрасте брать щенка</h3><p>Почему 2–4 месяца — оптимум.</p><div class="go">Читать →</div></a>
+        <a class="article" data-cat="budget" href="https://finance.mail.ru/article/skolko-stoit-soderzhat-koshku-i-sobaku-v-2026-godu-realnyie-tsifryi-69232344/" target="_blank" rel="noopener"><div class="meta"><span class="badge b-sand">Бюджет</span></div><h3>Реальные цифры расходов в 2026</h3><p>Сколько уходит на собаку среднего размера.</p><div class="go">Читать →</div></a>
+      </div>
+    </section>
+  </div>
+
+  <!-- 9. ОТЗЫВЫ -->
+  <div class="page-view" id="page-voices">
+    <section>
+      <span class="badge b-olive">Голоса владельцев · Яндекс Карты</span>
+      <h2 style="margin-top:10px;">Что говорят люди об «Айс Гуард»</h2>
+      <div class="quotes" style="margin-top:16px;">
+        <div class="quote"><div class="q">«Взяли в Айс Гуард нашего Авичи. Психика ощущается как здоровая, хоть и собака гиперактивной породы. Рекомендуем.»</div><div class="src"><a href="https://yandex.ru/maps/org/ays_guard/1935503105/reviews/" target="_blank" rel="noopener">источник →</a></div><div class="who"><span class="ava">О</span><div><b>Олеся</b><span>Яндекс Карты</span></div></div></div>
+        <div class="quote"><div class="q">«Ирина очень подробно всё рассказала: про особенности породы, уход, дрессировку. Постоянная поддержка спустя месяцы.»</div><div class="src"><a href="https://yandex.ru/maps/org/ays_guard/1935503105/reviews/" target="_blank" rel="noopener">источник →</a></div><div class="who"><span class="ava">И</span><div><b>Илья</b><span>Яндекс Карты</span></div></div></div>
+        <div class="quote"><div class="q">«Прекрасный щенок невероятной красоты и ума, бесконечно добрый и семейный пёс. Всегда на связи.»</div><div class="src"><a href="https://yandex.ru/maps/org/ays_guard/1935503105/reviews/" target="_blank" rel="noopener">источник →</a></div><div class="who"><span class="ava">К</span><div><b>Константин</b><span>Яндекс Карты</span></div></div></div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<div class="modal-backdrop" id="infoModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+    <span class="badge b-sand" id="modalBadge">Подробности</span>
+    <h3 id="modalTitle">Заголовок</h3>
+    <div id="modalBody"></div>
+    <div id="modalFooter" style="margin-top:18px;"></div>
+  </div>
+</div>
+
+<footer>
+  Колли План · GitHub Pages + Actions · Алиса · 29.12.2026
+</footer>
+
+<script>
+const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+
+// SPA-роутер
+const pages = document.querySelectorAll('.page-view');
+const navLinks = document.querySelectorAll('#spa-nav a');
+function openPage(id) {
+  let target = document.getElementById('page-' + id);
+  if (!target) { id = 'home'; target = document.getElementById('page-home'); }
+  pages.forEach(p => p.classList.toggle('active', p === target));
+  navLinks.forEach(a => a.classList.toggle('active', a.dataset.page === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function syncHash() { openPage(location.hash.replace(/^#\/?/, '') || 'home'); }
+window.addEventListener('hashchange', syncHash);
+document.addEventListener('DOMContentLoaded', syncHash);
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#/"]');
+  if (a) {
+    e.preventDefault();
+    const t = a.getAttribute('href');
+    if (location.hash === t) syncHash(); else location.hash = t;
+    modal.classList.remove('open');
+  }
+});
+
+// Модалка
+const modal = document.getElementById('infoModal');
+function showModal(title, html, badge = 'Подробности', link = '') {
+  document.getElementById('modalBadge').textContent = badge;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalFooter').innerHTML = link ? `<a class="btn small" href="${link}">Перейти в раздел →</a>` : '';
+  modal.classList.add('open');
+}
+document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-modal-title]');
+  if (!el || e.target.closest('a')) return;
+  showModal(el.dataset.modalTitle, el.dataset.modalBody || '', el.dataset.modalBadge || 'Справка', el.dataset.modalLink || '');
+});
+
+function showContradictions() {
+  showModal(
+    'Что объединено и какие противоречия найдены',
+    `<ul>
+      <li><b>Подключены фото:</b> <code>img/hero.jpg</code>, <code>img/puppy.jpg</code>, <code>img/ball.jpg</code>, <code>img/agility.jpg</code>.</li>
+      <li><b>Живые данные:</b> на странице «Альтернативы» подгружается <code>data/kennels.json</code> (автообновление через GitHub Actions).</li>
+      <li><b>Опечатки и разметка:</b> исправлено <i>дислозия → дисплазия</i>, убраны метки <code>[#cite#]</code>.</li>
+      <li><b>Противоречие (клетка и автогамак):</b> в <code>prep.html</code> они в списке «Позже», а в PDF — с важностью ★★★★★.</li>
+      <li><b>Ссылка на автогамак:</b> в PDF у «Автогамака» стояла ссылка «клетка» — проверь перед заказом.</li>
+    </ul>`,
+    'Финальная сборка'
+  );
+}
+
+// Таблица покупок из PDF
+const defaultShopItems = [
+  { id: 1, title: 'Клетка для собак', stars: 5, price: 6048, done: false, note: 'В PDF — ★★★★★.' },
+  { id: 2, title: 'Миски для собак на подставке', stars: 5, price: 1529, done: false, note: 'Удобно для осанки.' },
+  { id: 3, title: 'Лежанка для собак', stars: 5, price: 2664, done: false, note: 'Личное уютное место.' },
+  { id: 4, title: 'Автогамак для собак в машину', stars: 5, price: 2047, done: false, note: 'Проверь ссылку перед заказом.' },
+  { id: 5, title: 'Лосьон для ушей собак', stars: 5, price: 298, done: false, note: 'Гигиена.' },
+  { id: 6, title: 'Когтерезка для собак', stars: 5, price: 207, done: false, note: 'Приучать с детства.' },
+  { id: 7, title: 'Расческа - дешеддер', stars: 5, price: 253, done: false, note: 'Для линьки.' },
+  { id: 8, title: 'Пеленки для животных', stars: 5, price: 339, done: false, note: 'На период карантина.' },
+  { id: 9, title: 'Шампунь с хлоргексидином', stars: 5, price: 750, done: false, note: 'Мягкий уход.' },
+  { id: 10, title: 'Игрушки', stars: 5, price: 916, done: false, note: 'Канат, мяч, конг.' },
+  { id: 11, title: 'Воск - бальзам для лап и носа', stars: 5, price: 378, done: false, note: 'Защита от реагентов зимой.' },
+  { id: 12, title: 'Полотенце для собак', stars: 4, price: 865, done: false, note: 'Микрофибра.' },
+  { id: 13, title: 'Корм Award Puppy Lamb (800 г)', stars: 5, price: 1621, done: false, note: 'Пробная пачка, выгоднее мешок 12 кг.' }
+];
+let shopItems = JSON.parse(localStorage.getItem('collie_shop_gh')) || defaultShopItems.map(x => ({...x}));
+let shopSt = 'all', shopQ = '';
+
+function saveShop() { localStorage.setItem('collie_shop_gh', JSON.stringify(shopItems)); renderShop(); updateGlobalProgress(); }
+function renderShop() {
+  const tbody = document.getElementById('shopBody');
+  const filtered = shopItems.filter(it =>
+    (shopSt === 'all' || (shopSt === 'done' ? it.done : !it.done)) &&
+    it.title.toLowerCase().includes(shopQ.toLowerCase())
+  );
+  tbody.innerHTML = filtered.map(it => `
+    <tr class="${it.done ? 'bought' : ''}">
+      <td style="cursor:pointer;" onclick="showModal('${it.title.replace(/'/g,"\\'")}', '<p>${(it.note||'').replace(/'/g,"\\'")}</p><p style=\\'margin-top:8px;\\'><b>Цена:</b> ${fmt(it.price)}</p>', 'Товар')"><b>${it.title}</b></td>
+      <td class="no-strike"><span class="stars">${'★'.repeat(it.stars)}</span></td>
+      <td class="num">${fmt(it.price)}</td>
+      <td class="no-strike"><button class="st-btn ${it.done ? 'done' : ''}" onclick="toggleShop(${it.id})">${it.done ? '✓ Уже есть' : 'Надо купить'}</button></td>
+      <td class="no-strike"><button class="btn ghost small" style="padding:4px 8px; border:none;" onclick="delShop(${it.id})">✕</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--ink-muted);">Ничего не найдено</td></tr>';
+
+  const total = shopItems.reduce((s, x) => s + Number(x.price), 0);
+  const bought = shopItems.filter(x => x.done).reduce((s, x) => s + Number(x.price), 0);
+  document.getElementById('kpiTotal').textContent = fmt(total);
+  document.getElementById('kpiBought').textContent = fmt(bought);
+  document.getElementById('kpiLeft').textContent = fmt(total - bought);
+  document.getElementById('kpiCount').textContent = `${shopItems.filter(x => x.done).length} / ${shopItems.length}`;
+}
+function toggleShop(id) { const it = shopItems.find(x => x.id === id); if (it) { it.done = !it.done; saveShop(); } }
+function delShop(id) { shopItems = shopItems.filter(x => x.id !== id); saveShop(); }
+function addShopItem() {
+  const t = document.getElementById('newTitle').value.trim();
+  const p = Number(document.getElementById('newPrice').value) || 0;
+  const s = Number(document.getElementById('newStars').value) || 5;
+  if (!t) return alert('Введите название');
+  shopItems.push({ id: Date.now(), title: t, price: p, stars: s, done: false, note: 'Добавлено вручную.' });
+  document.getElementById('newTitle').value = ''; document.getElementById('newPrice').value = '';
+  saveShop();
+}
+function resetShop() { if (confirm('Вернуть исходный список из PDF?')) { shopItems = defaultShopItems.map(x => ({...x})); saveShop(); } }
+function exportCSV() {
+  const rows = [['Товар', 'Важность', 'Цена 2026', 'Статус']];
+  shopItems.forEach(x => rows.push([x.title, x.stars + '/5', x.price, x.done ? 'Куплено' : 'Надо купить']));
+  const blob = new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'collie_plan_purchases.csv'; a.click();
+}
+document.getElementById('shopSearch').addEventListener('input', e => { shopQ = e.target.value; renderShop(); });
+document.querySelectorAll('#shopFilter button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#shopFilter button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); shopSt = b.dataset.st; renderShop();
+});
+
+// Чек-листы
+function setupList(listId) {
+  const list = document.getElementById(listId);
+  if (!list) return;
+  const key = 'bc_gh_' + listId;
+  const saved = JSON.parse(localStorage.getItem(key) || '[]');
+  const items = [...list.children];
+  items.forEach((li, i) => {
+    if (saved.includes(i)) li.classList.add('done');
+    li.onclick = () => {
+      li.classList.toggle('done');
+      localStorage.setItem(key, JSON.stringify(items.map((el, idx) => el.classList.contains('done') ? idx : null).filter(v => v !== null)));
+      refresh(); updateGlobalProgress();
+    };
+  });
+  function refresh() {
+    const done = items.filter(li => li.classList.contains('done')).length;
+    const bar = document.getElementById('bar_' + listId), txt = document.getElementById('txt_' + listId);
+    if (bar) bar.style.width = Math.round(done / items.length * 100) + '%';
+    if (txt) txt.textContent = done + ' из ' + items.length;
+  }
+  refresh();
+}
+['listAsk','listFlat1','listFlat2','listFlat3'].forEach(setupList);
+
+function updateGlobalProgress() {
+  const chkAll = document.querySelectorAll('.chk li').length;
+  const chkDone = document.querySelectorAll('.chk li.done').length;
+  const shopDone = shopItems.filter(x => x.done).length;
+  const pct = (chkAll + shopItems.length) ? Math.round((chkDone + shopDone) / (chkAll + shopItems.length) * 100) : 0;
+  document.getElementById('globalBar').style.width = pct + '%';
+  document.getElementById('globalPct').textContent = pct + '%';
+}
+document.getElementById('progressBtn').addEventListener('click', () => {
+  const chkAll = document.querySelectorAll('.chk li').length;
+  const chkDone = document.querySelectorAll('.chk li.done').length;
+  showModal('Общий прогресс', `<p>Чек-листы: <b>${chkDone} / ${chkAll}</b></p><p style="margin-top:6px;">Таблица покупок из PDF: <b>${shopItems.filter(x=>x.done).length} / ${shopItems.length}</b></p>`, 'Статистика', '#/shop');
+});
+
+// Меморандум
+const memoBtn = document.getElementById('memoBtn');
+if (memoBtn) {
+  function signMemo() {
+    memoBtn.textContent = '✓ Проговорено — так держать';
+    memoBtn.style.background = 'var(--success)';
+    memoBtn.onclick = null;
+    localStorage.setItem('bc_gh_memo', '1');
+  }
+  if (localStorage.getItem('bc_gh_memo') === '1') signMemo(); else memoBtn.onclick = signMemo;
+}
+
+// Фильтр журнала
+document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  const f = b.dataset.f;
+  document.querySelectorAll('#articleGrid .article').forEach(a => a.classList.toggle('hidden', f !== 'all' && a.dataset.cat !== f));
+});
+
+// Живые данные (GitHub Pages + Actions)
+const liveGrid = document.getElementById('live-grid');
+if (liveGrid) {
+  fetch('data/kennels.json', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(data => {
+      const status = document.getElementById('live-status');
+      const dt = new Date(data.generated_at);
+      const ageDays = Math.floor((Date.now() - dt.getTime()) / 86400000);
+      const warn = ageDays > 3 ? ` <b style="color:#8E3A24">⚠ не обновлялось ${ageDays} дн.</b>` : '';
+      status.innerHTML = `Обновлено: <b>${dt.toLocaleString('ru-RU', {day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'})}</b> (GMT)${warn}`;
+      const esc = s => String(s).replace(/</g, '&lt;');
+      liveGrid.innerHTML = data.items.map(it => {
+        const changed = it.changed ? ' <span class="badge b-sand" style="font-size:10px">обновилось</span>' : '';
+        const stat = it.status === 'ok' ? '<span class="badge b-green" style="font-size:10px">сайт отвечает</span>'
+                   : it.status === 'vk_captcha' ? '<span class="badge b-sand" style="font-size:10px">ВК ограничил ботов</span>'
+                   : '<span class="badge b-rose" style="font-size:10px">не отвечает</span>';
+        let body = '';
+        if (it.litters && it.litters.length) body += `<div style="margin-top:8px"><b class="small" style="color:var(--ink)">ПОМЁТЫ:</b> ${it.litters.slice(0,5).map(esc).join(' · ')}</div>`;
+        if (it.prices && it.prices.length) body += `<div style="margin-top:6px"><b class="small" style="color:var(--ink)">ЦЕНЫ:</b> ${it.prices.slice(0,2).map(esc).join(' • ')}</div>`;
+        const frags = (it.fragments || []).slice(0, 2).map(f => `<li>${esc(f)}</li>`).join('');
+        if (frags) body += `<ul class="clean" style="margin-top:6px">${frags}</ul>`;
+        if (!body) body = '<p class="small" style="margin-top:6px">Выдержек нет — проверь источник вручную.</p>';
+        return `<div style="margin-bottom:16px; padding-bottom:12px; border-bottom:1px dashed var(--line)">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+            <b style="font-size:15.5px; color:var(--ink)">${esc(it.name)}</b>${changed}${stat}
+            <a class="small" href="${it.urls[0]}" target="_blank" rel="noopener" style="margin-left:auto">${esc(it.display_url)} ↗</a>
+          </div>${body}
+        </div>`;
+      }).join('');
+    })
+    .catch(() => {
+      document.getElementById('live-status').innerHTML = 'Живые данные доступны при размещении на GitHub Pages (файл <code>data/kennels.json</code> рядом с <code>index.html</code>).';
+    });
+}
+
+renderShop();
+updateGlobalProgress();
+</script>
+</body>
+</html>
