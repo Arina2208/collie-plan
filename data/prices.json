@@ -1,0 +1,18 @@
+{
+  "updated_at": "2026-12-29T00:00:00+00:00",
+  "items": [
+    { "id": 1,  "title": "Клетка для собак", "stars": 5, "price": 6048, "url": "", "status": "manual", "note": "В PDF — ★★★★★." },
+    { "id": 2,  "title": "Миски на подставке (двойные, 1 л)", "stars": 5, "price": 1529, "url": "https://ozon.ru/product/1174417904", "status": "ok", "note": "Удобно для осанки." },
+    { "id": 3,  "title": "Лежанка для средних и крупных пород (100×80×14)", "stars": 5, "price": 2664, "url": "https://ozon.ru/product/4233556341", "status": "ok", "note": "Личное уютное место." },
+    { "id": 4,  "title": "Автогамак в машину (трансформер с бортами)", "stars": 5, "price": 2047, "url": "https://ozon.ru/product/5354735788", "status": "ok", "note": "Правильная ссылка с Ozon." },
+    { "id": 5,  "title": "Лосьон для ушей (100 мл)", "stars": 5, "price": 298, "url": "https://ozon.ru/product/1655353802", "status": "ok", "note": "Гигиена." },
+    { "id": 6,  "title": "Когтерезка", "stars": 5, "price": 207, "url": "https://ozon.ru/product/3927627667", "status": "ok", "note": "Приучать с детства." },
+    { "id": 7,  "title": "Расчёска-дешеддер (пухоудалка)", "stars": 5, "price": 253, "url": "https://ozon.ru/product/2562184197", "status": "ok", "note": "Для линьки." },
+    { "id": 8,  "title": "Пелёнки впитывающие (60×40, 30 шт)", "stars": 5, "price": 339, "url": "https://ozon.ru/product/1359865404", "status": "ok", "note": "На период карантина." },
+    { "id": 9,  "title": "Шампунь с хлоргексидином", "stars": 5, "price": 750, "url": "", "status": "manual", "note": "Мягкий уход." },
+    { "id": 10, "title": "Игрушки", "stars": 5, "price": 916, "url": "", "status": "manual", "note": "Канат, мяч, конг." },
+    { "id": 11, "title": "Воск - бальзам для лап и носа", "stars": 5, "price": 378, "url": "", "status": "manual", "note": "Защита от реагентов зимой." },
+    { "id": 12, "title": "Полотенце для собак", "stars": 4, "price": 865, "url": "", "status": "manual", "note": "Микрофибра." },
+    { "id": 13, "title": "Сухой корм Award для щенков (ягнёнок)", "stars": 5, "price": 1621, "url": "https://ozon.ru/product/1158382883", "status": "ok", "note": "Пробная пачка, выгоднее мешок 12 кг." }
+  ]
+}
