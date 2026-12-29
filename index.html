@@ -714,39 +714,58 @@ function showContradictions() {
 
 // Таблица покупок из PDF
 const defaultShopItems = [
-  { id: 1, title: 'Клетка для собак', stars: 5, price: 6048, done: false, note: 'В PDF — ★★★★★.' },
-  { id: 2, title: 'Миски для собак на подставке', stars: 5, price: 1529, done: false, note: 'Удобно для осанки.' },
-  { id: 3, title: 'Лежанка для собак', stars: 5, price: 2664, done: false, note: 'Личное уютное место.' },
-  { id: 4, title: 'Автогамак для собак в машину', stars: 5, price: 2047, done: false, note: 'Проверь ссылку перед заказом.' },
-  { id: 5, title: 'Лосьон для ушей собак', stars: 5, price: 298, done: false, note: 'Гигиена.' },
-  { id: 6, title: 'Когтерезка для собак', stars: 5, price: 207, done: false, note: 'Приучать с детства.' },
-  { id: 7, title: 'Расческа - дешеддер', stars: 5, price: 253, done: false, note: 'Для линьки.' },
-  { id: 8, title: 'Пеленки для животных', stars: 5, price: 339, done: false, note: 'На период карантина.' },
-  { id: 9, title: 'Шампунь с хлоргексидином', stars: 5, price: 750, done: false, note: 'Мягкий уход.' },
-  { id: 10, title: 'Игрушки', stars: 5, price: 916, done: false, note: 'Канат, мяч, конг.' },
-  { id: 11, title: 'Воск - бальзам для лап и носа', stars: 5, price: 378, done: false, note: 'Защита от реагентов зимой.' },
-  { id: 12, title: 'Полотенце для собак', stars: 4, price: 865, done: false, note: 'Микрофибра.' },
-  { id: 13, title: 'Корм Award Puppy Lamb (800 г)', stars: 5, price: 1621, done: false, note: 'Пробная пачка, выгоднее мешок 12 кг.' }
+  { id: 1,  title: 'Клетка для собак', stars: 5, price: 6048, url: '', done: false, note: 'В PDF — ★★★★★.' },
+  { id: 2,  title: 'Миски на подставке (двойные, 1 л)', stars: 5, price: 1529, url: 'https://ozon.ru/product/1174417904', done: false, note: 'Удобно для осанки.' },
+  { id: 3,  title: 'Лежанка для средних и крупных пород (100×80×14)', stars: 5, price: 2664, url: 'https://ozon.ru/product/4233556341', done: false, note: 'Личное уютное место.' },
+  { id: 4,  title: 'Автогамак в машину (трансформер с бортами)', stars: 5, price: 2047, url: 'https://ozon.ru/product/5354735788', done: false, note: 'Правильная ссылка с Ozon.' },
+  { id: 5,  title: 'Лосьон для ушей (100 мл)', stars: 5, price: 298, url: 'https://ozon.ru/product/1655353802', done: false, note: 'Гигиена.' },
+  { id: 6,  title: 'Когтерезка', stars: 5, price: 207, url: 'https://ozon.ru/product/3927627667', done: false, note: 'Приучать с детства.' },
+  { id: 7,  title: 'Расчёска-дешеддер (пухоудалка)', stars: 5, price: 253, url: 'https://ozon.ru/product/2562184197', done: false, note: 'Для линьки.' },
+  { id: 8,  title: 'Пелёнки впитывающие (60×40, 30 шт)', stars: 5, price: 339, url: 'https://ozon.ru/product/1359865404', done: false, note: 'На период карантина.' },
+  { id: 9,  title: 'Шампунь с хлоргексидином', stars: 5, price: 750, url: '', done: false, note: 'Мягкий уход.' },
+  { id: 10, title: 'Игрушки', stars: 5, price: 916, url: '', done: false, note: 'Канат, мяч, конг.' },
+  { id: 11, title: 'Воск - бальзам для лап и носа', stars: 5, price: 378, url: '', done: false, note: 'Защита от реагентов зимой.' },
+  { id: 12, title: 'Полотенце для собак', stars: 4, price: 865, url: '', done: false, note: 'Микрофибра.' },
+  { id: 13, title: 'Сухой корм Award для щенков (ягнёнок)', stars: 5, price: 1621, url: 'https://ozon.ru/product/1158382883', done: false, note: 'Пробная пачка, выгоднее мешок 12 кг.' }
 ];
-let shopItems = JSON.parse(localStorage.getItem('collie_shop_gh')) || defaultShopItems.map(x => ({...x}));
-let shopSt = 'all', shopQ = '';
 
-function saveShop() { localStorage.setItem('collie_shop_gh', JSON.stringify(shopItems)); renderShop(); updateGlobalProgress(); }
+// Подтягиваем свежие цены из data/prices.json (если запущено на GitHub Pages)
+fetch('data/prices.json', { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+    if (!data || !data.items) return;
+    data.items.forEach(p => {
+      const local = shopItems.find(x => x.id === p.id);
+      if (local) {
+        local.price = p.price;
+        if (p.url) local.url = p.url;
+      }
+    });
+    renderShop();
+  }).catch(() => {});
+
 function renderShop() {
   const tbody = document.getElementById('shopBody');
   const filtered = shopItems.filter(it =>
     (shopSt === 'all' || (shopSt === 'done' ? it.done : !it.done)) &&
     it.title.toLowerCase().includes(shopQ.toLowerCase())
   );
-  tbody.innerHTML = filtered.map(it => `
-    <tr class="${it.done ? 'bought' : ''}">
-      <td style="cursor:pointer;" onclick="showModal('${it.title.replace(/'/g,"\\'")}', '<p>${(it.note||'').replace(/'/g,"\\'")}</p><p style=\\'margin-top:8px;\\'><b>Цена:</b> ${fmt(it.price)}</p>', 'Товар')"><b>${it.title}</b></td>
-      <td class="no-strike"><span class="stars">${'★'.repeat(it.stars)}</span></td>
-      <td class="num">${fmt(it.price)}</td>
-      <td class="no-strike"><button class="st-btn ${it.done ? 'done' : ''}" onclick="toggleShop(${it.id})">${it.done ? '✓ Уже есть' : 'Надо купить'}</button></td>
-      <td class="no-strike"><button class="btn ghost small" style="padding:4px 8px; border:none;" onclick="delShop(${it.id})">✕</button></td>
-    </tr>
-  `).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--ink-muted);">Ничего не найдено</td></tr>';
+  tbody.innerHTML = filtered.map(it => {
+    const linkHtml = it.url
+      ? ` <a href="${it.url}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; margin-left:6px; white-space:nowrap;">Ozon ↗</a>`
+      : '';
+    return `
+      <tr class="${it.done ? 'bought' : ''}">
+        <td style="cursor:pointer;" onclick="if(!event.target.closest('a')) showModal('${it.title.replace(/'/g,"\\'")}', '<p>${(it.note||'').replace(/'/g,"\\'")}</p><p style=\\'margin-top:8px;\\'><b>Цена:</b> ${fmt(it.price)}</p>${it.url ? `<p style=\\'margin-top:8px;\\'><a class=\\'btn small\\' href=\\'${it.url}\\' target=\\'_blank\\' rel=\\'noopener\\'>Открыть на Ozon ↗</a></p>` : ''}', 'Товар')">
+          <b>${it.title}</b>${linkHtml}
+        </td>
+        <td class="no-strike"><span class="stars">${'★'.repeat(it.stars)}</span></td>
+        <td class="num">${fmt(it.price)}</td>
+        <td class="no-strike"><button class="st-btn ${it.done ? 'done' : ''}" onclick="toggleShop(${it.id})">${it.done ? '✓ Уже есть' : 'Надо купить'}</button></td>
+        <td class="no-strike"><button class="btn ghost small" style="padding:4px 8px; border:none;" onclick="delShop(${it.id})">✕</button></td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--ink-muted);">Ничего не найдено</td></tr>';
 
   const total = shopItems.reduce((s, x) => s + Number(x.price), 0);
   const bought = shopItems.filter(x => x.done).reduce((s, x) => s + Number(x.price), 0);
@@ -755,29 +774,6 @@ function renderShop() {
   document.getElementById('kpiLeft').textContent = fmt(total - bought);
   document.getElementById('kpiCount').textContent = `${shopItems.filter(x => x.done).length} / ${shopItems.length}`;
 }
-function toggleShop(id) { const it = shopItems.find(x => x.id === id); if (it) { it.done = !it.done; saveShop(); } }
-function delShop(id) { shopItems = shopItems.filter(x => x.id !== id); saveShop(); }
-function addShopItem() {
-  const t = document.getElementById('newTitle').value.trim();
-  const p = Number(document.getElementById('newPrice').value) || 0;
-  const s = Number(document.getElementById('newStars').value) || 5;
-  if (!t) return alert('Введите название');
-  shopItems.push({ id: Date.now(), title: t, price: p, stars: s, done: false, note: 'Добавлено вручную.' });
-  document.getElementById('newTitle').value = ''; document.getElementById('newPrice').value = '';
-  saveShop();
-}
-function resetShop() { if (confirm('Вернуть исходный список из PDF?')) { shopItems = defaultShopItems.map(x => ({...x})); saveShop(); } }
-function exportCSV() {
-  const rows = [['Товар', 'Важность', 'Цена 2026', 'Статус']];
-  shopItems.forEach(x => rows.push([x.title, x.stars + '/5', x.price, x.done ? 'Куплено' : 'Надо купить']));
-  const blob = new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'collie_plan_purchases.csv'; a.click();
-}
-document.getElementById('shopSearch').addEventListener('input', e => { shopQ = e.target.value; renderShop(); });
-document.querySelectorAll('#shopFilter button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('#shopFilter button').forEach(x => x.classList.remove('on'));
-  b.classList.add('on'); shopSt = b.dataset.st; renderShop();
-});
 
 // Чек-листы
 function setupList(listId) {
