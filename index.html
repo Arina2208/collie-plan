@@ -728,6 +728,8 @@ const defaultShopItems = [
   { id: 12, title: 'Полотенце для собак', stars: 4, price: 865, url: '', done: false, note: 'Микрофибра.' },
   { id: 13, title: 'Сухой корм Award для щенков (ягнёнок)', stars: 5, price: 1621, url: 'https://ozon.ru/product/1158382883', done: false, note: 'Пробная пачка, выгоднее мешок 12 кг.' }
 ];
+let shopItems = JSON.parse(localStorage.getItem('collie_shop_gh')) || defaultShopItems.map(x => ({ ...x }));
+let shopSt = 'all', shopQ = '';
 
 // Подтягиваем свежие цены из data/prices.json (если запущено на GitHub Pages)
 fetch('data/prices.json', { cache: 'no-store' })
